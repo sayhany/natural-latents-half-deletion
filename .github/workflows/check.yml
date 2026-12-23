@@ -1,0 +1,100 @@
+# TRUSTED. The judge. The live copy is `.github/workflows/check.yml`, which must be identical to
+# this file (`scripts/check.sh` and `scripts/seal.sh` compare them).
+#
+# On a pull request this workflow is taken from the base branch (`pull_request_target`). It checks
+# out the base branch and copies in only the submission's solution files, so a submission cannot
+# change the checker, the statement or this workflow. The job has a read-only token and no secrets.
+name: check
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Check out the trusted base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          fetch-depth: 0
+      - name: Fetch the submission
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "+refs/pull/${PR}/head:refs/remotes/pr/head"
+          test "$(git rev-parse refs/remotes/pr/head)" = "$HEAD_SHA"
+      - name: Drop the repository token before any submitted file is used
+        run: git config --local --unset-all http.https://github.com/.extraheader || true
+      - name: Submission touches only Solution.lean, Solution/, answer.json and lab/
+        if: github.event_name == 'pull_request_target'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: scripts/changed_paths.sh "$BASE_SHA" refs/remotes/pr/head
+      - name: Copy in the submission's solution files, and nothing else
+        if: github.event_name == 'pull_request_target'
+        run: |
+          rm -rf Solution Solution.lean answer.json
+          git checkout refs/remotes/pr/head -- Solution.lean Solution answer.json
+          git status --short
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch prebuilt Mathlib
+        run: lake exe cache get
+      - name: Restore the built upstream library
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/packages/general_stoch_to_det/.lake
+          key: upstream-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+      - name: Check
+        id: check
+        run: |
+          set -o pipefail
+          scripts/check.sh --fresh 2>&1 | tee /tmp/check.log
+      - name: Report
+        if: always()
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          {
+            if [ "$OUTCOME" = success ]; then
+              echo '### Verified'
+              echo '```'
+              sed -n '/^proved (every line below/,$p' /tmp/check.log
+              scripts/seal.sh
+              echo '```'
+            else
+              echo '### Not verified'
+              echo 'The check did not pass. Nothing in this submission counts as proved.'
+              echo '```'
+              tail -n 25 /tmp/check.log 2>/dev/null || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the built upstream library
+        if: github.event_name == 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/packages/general_stoch_to_det/.lake
+          key: upstream-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+  lab:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet numpy scipy
+      - run: python3 lab/test_lab.py

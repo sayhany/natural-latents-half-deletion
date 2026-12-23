@@ -1,0 +1,6 @@
+.lake/
+Challenge/A3.lean
+lab/build/
+lab/__pycache__/
+__pycache__/
+*.pyc

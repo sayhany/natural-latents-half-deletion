@@ -1,0 +1,23 @@
+name = "a3"
+version = "0.1.0"
+defaultTargets = ["Solution", "Check"]
+
+# The trusted definitions (finite laws on n variables, latents, total correlation, the two
+# redundancy errors and the optima `deletionMaxT` / `deletionMaxTau`) come from Satya Benson's
+# Lean development of the n-variable stochastic-to-deterministic natural latent theorem,
+# pinned to one commit.
+[[require]]
+name = "general_stoch_to_det"
+git = "https://github.com/satchlj/general_stoch_to_det"
+rev = "a82d50c1554e6ed8681fbdf8ec2563ff7d6dee4c"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge.A3"]
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Check"
+roots = ["Check.Verify"]

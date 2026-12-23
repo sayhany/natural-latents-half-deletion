@@ -1,0 +1,297 @@
+{
+ "n": 4,
+ "deletion": 2,
+ "alphabets": [
+  2,
+  2,
+  2,
+  2
+ ],
+ "common_alphabet_size": 2,
+ "note": "Challenge laws use one alphabet Fin (k+1) for every variable: take k+1 = common_alphabet_size and give the unused states probability zero.",
+ "law_denominator": 1000,
+ "law": [
+  {
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "numerator": 231
+  },
+  {
+   "state": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "numerator": 1
+  },
+  {
+   "state": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "numerator": 44
+  },
+  {
+   "state": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "numerator": 188
+  },
+  {
+   "state": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "numerator": 15
+  },
+  {
+   "state": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "numerator": 203
+  },
+  {
+   "state": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "numerator": 93
+  },
+  {
+   "state": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "numerator": 89
+  },
+  {
+   "state": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "numerator": 136
+  }
+ ],
+ "latent_values": 2,
+ "latent_denominator": 1000,
+ "latent": [
+  {
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "numerators": [
+    1000,
+    0
+   ]
+  },
+  {
+   "state": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "numerators": [
+    988,
+    12
+   ]
+  },
+  {
+   "state": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "numerators": [
+    999,
+    1
+   ]
+  },
+  {
+   "state": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "numerators": [
+    894,
+    106
+   ]
+  },
+  {
+   "state": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "numerators": [
+    1,
+    999
+   ]
+  },
+  {
+   "state": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "numerators": [
+    461,
+    539
+   ]
+  },
+  {
+   "state": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "numerators": [
+    9,
+    991
+   ]
+  },
+  {
+   "state": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "numerators": [
+    10,
+    990
+   ]
+  },
+  {
+   "state": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "numerators": [
+    0,
+    1000
+   ]
+  }
+ ],
+ "optimal_code": [
+  {
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "block": 1
+  }
+ ],
+ "partitions_checked": 21147,
+ "T_lower_nats": "0.485397399396578911299666458846915398799063",
+ "tau_upper_nats": "0.1753522150260810912161801599518029997997149524",
+ "ratio_lower_bound": "1213493498491447278249166147117288496997657500/438380537565202728040450399879507499499287381",
+ "ratio_lower_bound_decimal": 2.768128131853841,
+ "suggested_claim": "2.767"
+}

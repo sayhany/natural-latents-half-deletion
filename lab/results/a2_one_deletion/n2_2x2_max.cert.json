@@ -1,0 +1,105 @@
+{
+ "n": 2,
+ "alphabets": [
+  2,
+  2
+ ],
+ "common_alphabet_size": 2,
+ "note": "Challenge laws use one alphabet Fin (k+1) for every variable: take k+1 = common_alphabet_size and give the unused states probability zero.",
+ "law_denominator": 1000,
+ "law": [
+  {
+   "state": [
+    0,
+    0
+   ],
+   "numerator": 422
+  },
+  {
+   "state": [
+    0,
+    1
+   ],
+   "numerator": 157
+  },
+  {
+   "state": [
+    1,
+    1
+   ],
+   "numerator": 421
+  }
+ ],
+ "latent_values": 5,
+ "latent_denominator": 1000,
+ "latent": [
+  {
+   "state": [
+    0,
+    0
+   ],
+   "numerators": [
+    1,
+    3,
+    0,
+    0,
+    996
+   ]
+  },
+  {
+   "state": [
+    0,
+    1
+   ],
+   "numerators": [
+    130,
+    336,
+    30,
+    5,
+    499
+   ]
+  },
+  {
+   "state": [
+    1,
+    1
+   ],
+   "numerators": [
+    258,
+    670,
+    59,
+    9,
+    4
+   ]
+  }
+ ],
+ "optimal_code": [
+  {
+   "state": [
+    0,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    0,
+    1
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    1,
+    1
+   ],
+   "block": 1
+  }
+ ],
+ "partitions_checked": 5,
+ "T_lower_nats": "0.3380546816726672357911347501936366810816213",
+ "tau_upper_nats": "0.1196710949991262132880593197607244381107882468",
+ "ratio_lower_bound": "845136704181668089477836875484091702704053250/299177737497815533220148299401811095276970617",
+ "ratio_lower_bound_decimal": 2.824864949009914,
+ "suggested_claim": "2.823"
+}

@@ -1,0 +1,95 @@
+/-
+TRUSTED. Rendered into `Challenge/A3.lean` by `scripts/answer.py`. Do not edit by hand.
+
+A3: does the stochastic-to-deterministic natural-latent constant grow with the number of
+variables when HALF of the variables may be deleted?
+
+Every definition of substance is upstream: Satya Benson's `general_stoch_to_det`
+(github.com/satchlj/general_stoch_to_det, commit a82d50c), module `stoch_to_det.NVarAllDeletion`.
+With `n = j + 2` variables the deletion budget is `m = half j = ⌊n / 2⌋`, and `D` ranges over the
+coordinate sets of size exactly `m` (`DeletionSet n m`). `X_D` is the deleted block and `X_{-D}`
+the surviving block, which has `⌈n / 2⌉` coordinates.
+
+* `deletionMaxTau (m := m) p` is the stochastic optimum: the infimum, over finite latents `Y`
+  jointly distributed with `X = (X_1, …, X_n)`, of `TC(X | Y) + max_{|D| = m} I(Y; X_D | X_{-D})`.
+* `deletionMaxT (m := m) p` is the deterministic optimum: the minimum, over functions
+  `Z = Γ(X)`, of `TC(X | Z) + max_{|D| = m} H(Z | X_{-D})`.
+
+Upstream proves `T ≤ C(n, m) · τ` for `n ≥ 3` and `1 ≤ m < n`
+(`stoch_to_det.general_stoch_to_det_all_deletions`). At `m = ⌊n / 2⌋` its factor contains
+`binom(n, m)²` and so grows exponentially in `n`. The question here is whether any constant
+works for every `n`.
+
+For `n = 2` and `n = 3` the budget is `1`, so those two sizes coincide with challenge A2
+(one deleted coordinate).
+-/
+import stoch_to_det.MainTheorems
+
+namespace A3Challenge
+
+open stoch_to_det
+
+/-- The deletion budget for `j + 2` variables: half of them, rounded down. It is at least `1`
+and at most `j + 1`, so it is always a proper, nonempty part of the coordinates. -/
+def half (j : ℕ) : ℕ := (j + 2) / 2
+
+/-- Among `j + 2` coordinates there is a deletion set of size `half j`. `Nonempty` is a
+proposition, so the choice of proof is irrelevant. -/
+instance deletionHalf (j : ℕ) : Nonempty (DeletionSet (j + 2) (half j)) :=
+  deletionSet_nonempty (by unfold half; omega)
+
+/-- A real function on `j + 2` variables that each take values in `Fin (k + 1)`.
+It is a law when `IsPMF` holds. The number of variables is `j + 2`, so `j = 0` is two variables. -/
+abbrev Law (j k : ℕ) : Type := (Fin (j + 2) → Fin (k + 1)) → ℝ
+
+/-- The deterministic optimum `T(p)` with `half j` deleted coordinates. -/
+noncomputable def T {j k : ℕ} (p : Law j k) : ℝ := deletionMaxT (m := half j) p
+
+/-- The stochastic optimum `τ(p)` with `half j` deleted coordinates. -/
+noncomputable def tau {j k : ℕ} (p : Law j k) : ℝ := deletionMaxTau (m := half j) p
+
+/-- `T ≤ c · τ` for every finite law on `j + 2` variables, whatever the alphabet size. -/
+def UpperAt (j : ℕ) (c : ℝ) : Prop :=
+  ∀ (k : ℕ) (p : Law j k), IsPMF p → T p ≤ c * tau p
+
+/-- Some finite law on `j + 2` variables has `T > c · τ`. -/
+def LowerAt (j : ℕ) (c : ℝ) : Prop :=
+  ∃ (k : ℕ) (p : Law j k), IsPMF p ∧ c * tau p < T p
+
+/-- One constant works for every number of variables. -/
+def DimensionFree : Prop := ∃ c : ℝ, ∀ j : ℕ, UpperAt j c
+
+/-- No constant works for every number of variables. -/
+def Unbounded : Prop := ∀ c : ℝ, ∃ j : ℕ, LowerAt j c
+
+/-- The two resolutions are exact opposites, so exactly one of them is true. -/
+theorem unbounded_iff_not_dimensionFree : Unbounded ↔ ¬ DimensionFree := by
+  unfold Unbounded DimensionFree UpperAt LowerAt
+  constructor
+  · rintro h ⟨c, hc⟩
+    obtain ⟨j, k, p, hp, hlt⟩ := h c
+    exact absurd (hc j k p hp) (not_le.mpr hlt)
+  · intro h c
+    by_contra hcon
+    apply h
+    refine ⟨c, fun j k p hp => ?_⟩
+    by_contra hnot
+    exact hcon ⟨j, k, p, hp, not_le.mp hnot⟩
+
+/-- The constant must grow at least like `coeff · n ^ expo`, where `n = j + 2` is the number of
+variables. -/
+def GrowsAt (coeff expo : ℝ) : Prop :=
+  ∀ j : ℕ, LowerAt j (coeff * ((j : ℝ) + 2) ^ expo)
+
+/-- The constant grows at most like `coeff · n ^ expo`, where `n = j + 2` is the number of
+variables. With `expo = 0` this is `DimensionFree` with the constant `coeff`. -/
+def UpperGrowsAt (coeff expo : ℝ) : Prop :=
+  ∀ j : ℕ, UpperAt j (coeff * ((j : ℝ) + 2) ^ expo)
+
+/-! ## Claims, rendered from `answer.json`
+
+`Upper_n` and `Lower_n` are about laws on exactly `n` variables. -/
+
+@CLAIMS@
+
+end A3Challenge

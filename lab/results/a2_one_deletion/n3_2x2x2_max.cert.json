@@ -1,0 +1,199 @@
+{
+ "n": 3,
+ "alphabets": [
+  2,
+  2,
+  2
+ ],
+ "common_alphabet_size": 2,
+ "note": "Challenge laws use one alphabet Fin (k+1) for every variable: take k+1 = common_alphabet_size and give the unused states probability zero.",
+ "law_denominator": 1000,
+ "law": [
+  {
+   "state": [
+    0,
+    0,
+    0
+   ],
+   "numerator": 279
+  },
+  {
+   "state": [
+    0,
+    1,
+    0
+   ],
+   "numerator": 209
+  },
+  {
+   "state": [
+    0,
+    1,
+    1
+   ],
+   "numerator": 2
+  },
+  {
+   "state": [
+    1,
+    0,
+    0
+   ],
+   "numerator": 82
+  },
+  {
+   "state": [
+    1,
+    1,
+    0
+   ],
+   "numerator": 197
+  },
+  {
+   "state": [
+    1,
+    1,
+    1
+   ],
+   "numerator": 231
+  }
+ ],
+ "latent_values": 4,
+ "latent_denominator": 1000,
+ "latent": [
+  {
+   "state": [
+    0,
+    0,
+    0
+   ],
+   "numerators": [
+    779,
+    51,
+    170,
+    0
+   ]
+  },
+  {
+   "state": [
+    0,
+    1,
+    0
+   ],
+   "numerators": [
+    731,
+    48,
+    158,
+    63
+   ]
+  },
+  {
+   "state": [
+    0,
+    1,
+    1
+   ],
+   "numerators": [
+    35,
+    2,
+    7,
+    956
+   ]
+  },
+  {
+   "state": [
+    1,
+    0,
+    0
+   ],
+   "numerators": [
+    779,
+    51,
+    170,
+    0
+   ]
+  },
+  {
+   "state": [
+    1,
+    1,
+    0
+   ],
+   "numerators": [
+    312,
+    20,
+    67,
+    601
+   ]
+  },
+  {
+   "state": [
+    1,
+    1,
+    1
+   ],
+   "numerators": [
+    2,
+    0,
+    0,
+    998
+   ]
+  }
+ ],
+ "optimal_code": [
+  {
+   "state": [
+    0,
+    0,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    0,
+    1,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    0,
+    1,
+    1
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    1,
+    0,
+    0
+   ],
+   "block": 0
+  },
+  {
+   "state": [
+    1,
+    1,
+    0
+   ],
+   "block": 1
+  },
+  {
+   "state": [
+    1,
+    1,
+    1
+   ],
+   "block": 1
+  }
+ ],
+ "partitions_checked": 203,
+ "T_lower_nats": "0.3238317848386175542857295311925268557292651",
+ "tau_upper_nats": "0.0855565753246408662978086380190297979197312213",
+ "ratio_lower_bound": "111666132702971570443355010756043743354919000/29502267353324436654416771730699930317148697",
+ "ratio_lower_bound_decimal": 3.785001720906328,
+ "suggested_claim": "473/125"
+}

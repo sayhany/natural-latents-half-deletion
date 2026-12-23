@@ -1,0 +1,17 @@
+Natural Latents: Half-Deletion and General-Budget Dimension-Free Bounds
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository builds directly on the following Apache-2.0 upstream works:
+
+1. Satya Benson, general_stoch_to_det:
+   https://github.com/satchlj/general_stoch_to_det
+   Pinned at commit a82d50c1554e6ed8681fbdf8ec2563ff7d6dee4c.
+   Supplies the formal definitions of multi-variable natural latents,
+   deletionMaxT, deletionMaxTau, DeletionSet, and the upstream shared-race
+   infrastructure.
+
+2. David Lorell, stoch_to_det:
+   https://github.com/DLorell/stoch_to_det
+   Origin of the finite information theory and stochastic-to-deterministic
+   natural-latent framework, including contributions from Satya Benson (PR #5)
+   and Jeremy Gillen (PR #6).
